@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>クチコミ風画像ジェネレーター</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- 画像保存用ライブラリ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>クチコミ風画像ジェネレーター</h1>
+
+    <div class="main-layout">
+      <!-- 入力フォーム -->
+      <div class="controls">
+        
+        <div class="form-group">
+          <label for="inputAvatarText">アイコンの文字（英語2文字 / その他1文字まで）</label>
+          <input type="text" id="inputAvatarText" value="智" placeholder="例: 智 または AB">
+        </div>
+
+        <div class="form-group">
+          <label for="inputAvatarColor">アイコンの色（初期値はランダム）</label>
+          <div class="color-row">
+            <input type="color" id="inputAvatarColor">
+            <button type="button" id="randomColorBtn" class="btn-sub">ランダム色にする</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputName">名前（文字数制限なし）</label>
+          <textarea id="inputName" rows="2">智</textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="inputLocalGuide" checked>
+            ローカルガイドのバッジを表示
+          </label>
+        </div>
+
+        <div class="form-group row">
+          <div>
+            <label for="inputReviewCount">クチコミ件数</label>
+            <input type="number" id="inputReviewCount" value="1" min="0">
+          </div>
+          <div>
+            <label for="inputPhotoCount">写真枚数</label>
+            <input type="number" id="inputPhotoCount" value="0" min="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>星の数（タップして選択）</label>
+          <div class="star-selector" id="starSelector">
+            <span class="star-btn active" data-value="1">★</span>
+            <span class="star-btn" data-value="2">★</span>
+            <span class="star-btn" data-value="3">★</span>
+            <span class="star-btn" data-value="4">★</span>
+            <span class="star-btn" data-value="5">★</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>投稿日時（数字と単位の間に半角スペースが入ります）</label>
+          <div class="row">
+            <input type="number" id="inputTimeNum" value="1" min="1" placeholder="数字">
+            <select id="inputTimeUnit">
+              <option value="分前">分前</option>
+              <option value="時間前">時間前</option>
+              <option value="日前">日前</option>
+              <option value="週間前" selected>週間前</option>
+              <option value="か月前">か月前</option>
+              <option value="年前">年前</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="inputIsNew" checked>
+            「新規」ラベルを表示
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="inputComment">文章（文字数制限なし）</label>
+          <textarea id="inputComment" rows="4">ここに文章</textarea>
+        </div>
+
+        <button id="downloadBtn" class="btn-download">画像として保存 (PNG)</button>
+      </div>
+
+      <!-- プレビューエリア -->
+      <div class="preview-wrapper">
+        <p class="preview-label">プレビュー</p>
+
+        <div id="reviewCard" class="review-card">
+          <div class="review-header">
+            <div class="avatar-container">
+              <div id="previewAvatar" class="avatar">智</div>
+              <div id="previewBadge" class="local-guide-badge">
+                <svg viewBox="0 0 24 24" width="10" height="10">
+                  <path fill="#ffffff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="user-info">
+              <div id="previewName" class="user-name">智</div>
+              <div id="previewMeta" class="user-meta">ローカルガイド · 1 件のクチコミ · 0 枚の写真</div>
+            </div>
+
+            <div class="more-icon">⋮</div>
+          </div>
+
+          <div class="rating-row">
+            <div id="previewStars" class="preview-stars"></div>
+            <span id="previewTime" class="review-time">1 週間前</span>
+            <span id="previewNewBadge" class="new-badge">新規</span>
+          </div>
+
+          <div id="previewComment" class="review-comment">ここに文章</div>
+
+          <div class="review-actions">
+            <div class="action-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+              </svg>
+              <span>高評価</span>
+            </div>
+            <div class="action-item">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span>共有</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
