@@ -1,0 +1,291 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Roboto", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  background-color: #f4f5f7;
+  color: #333;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.main-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* 入力エリア */
+.controls {
+  flex: 1;
+  min-width: 300px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row > * {
+  flex: 1;
+}
+
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="color"] {
+  width: 50px;
+  height: 36px;
+  border: none;
+  cursor: pointer;
+  background: none;
+}
+
+.btn-sub {
+  padding: 6px 12px;
+  background: #e9ecef;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-sub:hover {
+  background: #dee2e6;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal !important;
+  cursor: pointer;
+}
+
+/* 星選択ボタン */
+.star-selector {
+  display: flex;
+  gap: 6px;
+  font-size: 2rem;
+  user-select: none;
+}
+
+.star-btn {
+  color: #dadce0;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.star-btn.active {
+  color: #fbbc04;
+}
+
+.btn-download {
+  width: 100%;
+  padding: 12px;
+  background-color: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn-download:hover {
+  background-color: #1557b0;
+}
+
+/* プレビューエリア */
+.preview-wrapper {
+  flex: 1;
+  min-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.preview-label {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+/* クチコミカード本体 */
+.review-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: #ffffff;
+  padding: 20px 24px;
+  border-radius: 4px;
+  color: #202124;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.avatar-container {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.local-guide-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background-color: #f48c06;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #202124;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.user-meta {
+  font-size: 13px;
+  color: #70757a;
+  margin-top: 2px;
+}
+
+.more-icon {
+  font-size: 20px;
+  color: #5f6368;
+  padding: 0 4px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.preview-stars {
+  font-size: 16px;
+  letter-spacing: 1px;
+  display: flex;
+}
+
+.preview-star-filled {
+  color: #fbbc04;
+}
+
+.preview-star-empty {
+  color: #dadce0;
+}
+
+.review-time {
+  font-size: 13px;
+  color: #70757a;
+}
+
+.new-badge {
+  font-size: 11px;
+  color: #3c4043;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.review-comment {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #202124;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 16px;
+}
+
+.review-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: #3c4043;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
